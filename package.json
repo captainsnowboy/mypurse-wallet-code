@@ -1,0 +1,18 @@
+{
+  "name": "mypurse-wallet-code",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The code MyPurse uses to read Canton wallets, so anyone can check that it only reads.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": { "test": "vitest run" },
+  "devDependencies": {
+    "@console-wallet/dapp-sdk": "3.0.0",
+    "@fivenorth/loop-sdk": "0.18.0",
+    "@k2flabs/walley-dapp-sdk": "1.2.0",
+    "@lithiumdigital/cauri-dapp-sdk": "0.2.0",
+    "@walletconnect/sign-client": "2.26.2",
+    "jsdom": "^26.0.0",
+    "vitest": "^3.0.0"
+  }
+}
