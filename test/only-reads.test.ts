@@ -115,7 +115,7 @@ describe('MyPurse only reads', () => {
   })
 
   it('no code here signs, sends or writes, and nothing asks for a key', () => {
-    for (const file of readdirSync('src')) {
+    for (const file of readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts'))) {
       const code = readFileSync(`src/${file}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '')
       for (const word of [/\btransfer/i, /\bsign(Message|Transaction|Raw|And)/i, /submit/i, /prepareExecute/i, /\bapprove\(/i, /\/v2\/commands/, /interactive-submission/i, /seed ?phrase|mnemonic|private ?key/i]) {
         expect({ file, found: code.match(word)?.[0] ?? null }).toEqual({ file, found: null })

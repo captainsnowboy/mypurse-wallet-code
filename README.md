@@ -43,6 +43,7 @@ The test connects pretend wallets that write down everything they are asked. One
 | `walletconnect.ts` | Phone wallets by WalletConnect (not switched on yet) |
 | `wallet-read.ts`, `symbols.ts` | Turn the wallet's answer into a list of coins |
 | `content-policy.ts` | What the browser lets a MyPurse page do |
+| `plugin/partners.ts` | Apps that may keep a purse up to date. Empty until the first one is checked |
 
 They are copied from the app unchanged. `FINGERPRINTS.txt` has a fingerprint of each one.
 
