@@ -43,6 +43,24 @@ const askerFor = (id: WebWalletId, from: Ask): Asker => async <T,>(method: 'list
   return await within(from.request({ method, ...(sent === undefined ? {} : { params: sent }) }), 30000) as T
 }
 
+/** Fluvia opens a window for every question, so it is asked only one: who
+ *  are you. Her CC is then read from the public record by that address. */
+export const FLUVIA_ID = 'fluvia'
+let fluvia: Promise<{ connect: () => Promise<unknown>; getPrimaryAccount: () => Promise<{ partyId?: string }>; disconnect: () => Promise<unknown> }> | null = null
+export const preloadFluvia = () => {
+  fluvia ??= import('@fluvia-labs/sdk').then((m) => m.createFluviaClient()).catch((e) => { fluvia = null; throw e })
+  return fluvia
+}
+export async function fluviaAddress(): Promise<string> {
+  try {
+    const kit = await preloadFluvia()
+    await kit.connect()
+    const { partyId } = await kit.getPrimaryAccount()
+    if (!partyId) throw new WalletError('silent')
+    return partyId
+  } catch (e) { throw why(e) }
+}
+
 export async function connectWebWallet(id: WebWalletId, onApproved: () => void): Promise<WalletRead> {
   try {
     const from = (await preloadWebWallet(id)).provider() as Ask

@@ -59,7 +59,10 @@ export async function rereadPhoneWallet(party: string): Promise<WalletRead | nul
     for (const s of client.session.getAll()) {
       if (!s.namespaces?.canton) continue
       const read = await readAccount(asker(client, s.topic), party).catch(() => null)
-      if (read) return read
+      if (!read) continue
+      // Her yes lasts a week. While she keeps coming back, keep it going.
+      if (s.expiry * 1000 - Date.now() < 4 * 86400000) void client.extend({ topic: s.topic }).catch(() => undefined)
+      return read
     }
   } catch { /* offline */ }
   return null

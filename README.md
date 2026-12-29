@@ -38,7 +38,7 @@ The test connects pretend wallets that write down everything they are asked. One
 | --- | --- |
 | `loop-connect.ts` | Loop |
 | `console-wallet.ts` | Console |
-| `web-wallets.ts` | Walley, Cauri |
+| `web-wallets.ts` | Walley, Cauri, Fluvia |
 | `canton-wallets.ts` | Other Canton wallets in your browser |
 | `walletconnect.ts` | Phone wallets by WalletConnect (not switched on yet) |
 | `wallet-read.ts`, `symbols.ts` | Turn the wallet's answer into a list of coins |
